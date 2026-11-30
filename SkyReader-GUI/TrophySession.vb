@@ -76,7 +76,8 @@ Friend NotInheritable Class TrophySession
             End If
         Else
             activeArea = If(candidate.Item4, 0, 1)
-            Notice = "Using the valid save area; saving will refresh the alternate area."
+            Notice = "Your data loaded successfully!"
+            'Notice = "Using the valid save area; saving will refresh the alternate area."
         End If
         record = DirectCast(If(activeArea = 0, areaA, areaB).Clone(), Byte())
         CapturedVillains = FigureData.Word(record, &H10)

@@ -64,7 +64,8 @@ Friend NotInheritable Class TrapSession
                 selectedArea = If(goodB AndAlso (Not goodA OrElse ((CInt(a(9)) + 1) And 255) = b(9)), 1, 0)
                 selected = If(selectedArea = 0, a, b)
                 complete = True
-                If goodA <> goodB Then Notice = "Using the valid save area; the other area will be refreshed when you save."
+                If goodA <> goodB Then Notice = "Your data loaded successfully!"
+                'If goodA <> goodB Then Notice = "Using the valid save area; the other area will be refreshed when you save."
                 Exit For
             End If
             If selected Is Nothing Then
