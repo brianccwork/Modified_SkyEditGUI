@@ -9,6 +9,7 @@ Friend Enum FigureEditorKind
     Vehicles
     Crystals
     Traps
+    Trophies
 End Enum
 
 'Header-only display metadata. It never decrypts data, enables a writer, or touches
@@ -52,6 +53,7 @@ Friend NotInheritable Class ScannedFigureInfo
         IsKnown = True
         Select Case GameName
             Case "Vehicles" : Editor = FigureEditorKind.Vehicles
+            Case "Trophies" : Editor = FigureEditorKind.Trophies
             Case "Traps" : Editor = FigureEditorKind.Traps
             Case "Imaginators Crystals" : Editor = FigureEditorKind.Unsupported
             Case "Spyro's Adventure", "Giants", "Swap Force", "Trap Team", "SuperChargers", "Imaginators"
@@ -71,6 +73,7 @@ Friend NotInheritable Class ScannedFigureInfo
                 Case FigureEditorKind.Skylanders : tab = "Skylanders"
                 Case FigureEditorKind.Vehicles : tab = "Vehicles"
                 Case FigureEditorKind.Crystals : tab = "Imaginators / CYOS"
+                Case FigureEditorKind.Trophies : tab = "Trophies"
                 Case FigureEditorKind.Traps : tab = "Traps"
             End Select
             If tab IsNot Nothing Then Return "This figure can be edited in the " & tab & " tab."
@@ -291,10 +294,10 @@ Friend NotInheritable Class ScannedFigureInfo
         {"3240:16384", "Vehicles|Barrel Blaster"},
         {"2473:16384", "Vehicles|Buzz Wing"},
         {"3241:16384", "Vehicles|Buzz Wing"},
-        {"3500:16384", "Vehicles|Sky Trophy"},
-        {"3501:16384", "Vehicles|Land Trophy"},
-        {"3502:16384", "Vehicles|Sea Trophy"},
-        {"3503:16384", "Vehicles|Kaos Trophy"},
+        {"3500:16384", "Trophies|Sky Trophy"},
+        {"3501:16384", "Trophies|Land Trophy"},
+        {"3502:16384", "Trophies|Sea Trophy"},
+        {"3503:16384", "Trophies|Kaos Trophy"},
         {"3400:16640", "SuperChargers|Fiesta"},
         {"3401:16640", "SuperChargers|High Volt"},
         {"3402:16640", "SuperChargers|Splat"},

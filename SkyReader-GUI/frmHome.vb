@@ -27,7 +27,7 @@ Public Class frmHome
             .ColumnCount = 1, .Padding = New Padding(24, 12, 24, 16), .BackColor = Color.Transparent}
         page.RowStyles.Add(New RowStyle(SizeType.Absolute, 140))
         page.RowStyles.Add(New RowStyle(SizeType.Absolute, 62))
-        page.RowStyles.Add(New RowStyle(SizeType.Absolute, 220))
+        page.RowStyles.Add(New RowStyle(SizeType.Absolute, 312))
         page.RowStyles.Add(New RowStyle(SizeType.AutoSize))
         Dim header As New SkyLayoutPanel With {.Dock = DockStyle.Fill, .ColumnCount = 3, .RowCount = 1,
             .BackColor = Color.Transparent, .Margin = New Padding(0)}
@@ -60,23 +60,30 @@ Public Class frmHome
         subtitle.BackColor = Color.Transparent
         page.Controls.Add(subtitle, 0, 1)
 
-        Dim buttons As New SkyLayoutPanel With {.Dock = DockStyle.Fill, .ColumnCount = 2, .RowCount = 2,
+        Dim buttons As New SkyLayoutPanel With {.Dock = DockStyle.Fill, .ColumnCount = 4, .RowCount = 3,
             .BackColor = Color.Transparent, .Margin = New Padding(65, 8, 65, 8)}
-        buttons.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50))
-        buttons.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50))
-        For index As Integer = 0 To 1
-            buttons.RowStyles.Add(New RowStyle(SizeType.Percent, 50.0F))
+        For column As Integer = 0 To 3
+            buttons.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25))
+        Next
+        For index As Integer = 0 To 2
+            buttons.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F / 3))
         Next
         Dim modifier As Button = SimpleUi.Action("Skylanders")
         Dim traps As Button = SimpleUi.Action("Traps")
         Dim vehicles As Button = SimpleUi.Action("Vehicles")
         Dim imaginators As Button = SimpleUi.Action("Imaginators / CYOS")
+        Dim trophies As Button = SimpleUi.Action("Trophies")
+        AddHandler trophies.Click, AddressOf OpenTrophies
         AddHandler traps.Click, AddressOf OpenTraps
         AddHandler imaginators.Click, AddressOf OpenImaginators
         buttons.Controls.Add(modifier, 0, 0)
-        buttons.Controls.Add(traps, 1, 0)
+        buttons.Controls.Add(traps, 2, 0)
         buttons.Controls.Add(vehicles, 0, 1)
-        buttons.Controls.Add(imaginators, 1, 1)
+        buttons.Controls.Add(imaginators, 2, 1)
+        buttons.Controls.Add(trophies, 1, 2)
+        For Each button As Button In New Button() {modifier, traps, vehicles, imaginators, trophies}
+            buttons.SetColumnSpan(button, 2)
+        Next
         page.Controls.Add(buttons, 0, 2)
 
         Dim disclaimer As New SkyTextCard With {.Dock = DockStyle.Top,
@@ -123,6 +130,14 @@ Public Class frmHome
     'Opens the simplified modifier in vehicle Gearbits mode.
     Private Sub OpenVehicles(sender As Object, e As EventArgs)
         Dim editor As New frmModifier(editVehicle:=True)
+        AddHandler editor.FormClosed, AddressOf ReturnHome
+        editor.Show()
+        Hide()
+    End Sub
+
+    'Opens the trophy workshop and returns here when it closes.
+    Private Sub OpenTrophies(sender As Object, e As EventArgs)
+        Dim editor As New frmTrophyModifier()
         AddHandler editor.FormClosed, AddressOf ReturnHome
         editor.Show()
         Hide()

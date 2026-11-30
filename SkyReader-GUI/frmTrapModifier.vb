@@ -8,9 +8,9 @@ Public Class frmTrapModifier
     Private busy As Boolean
     Private updating As Boolean
     Private ReadOnly artwork As New FigureArtwork()
-    Private ReadOnly connectButton As Button = SimpleUi.Action("Connect portal")
-    Private ReadOnly readButton As Button = SimpleUi.Action("Read trap")
-    Private ReadOnly backButton As Button = SimpleUi.Action("Back")
+    Private ReadOnly connectButton As Button = SimpleUi.NavigationAction("Connect portal")
+    Private ReadOnly readButton As Button = SimpleUi.NavigationAction("Read trap")
+    Private ReadOnly backButton As Button = SimpleUi.NavigationAction("Back")
     Private ReadOnly saveButton As Button = SimpleUi.Action("Save Villain")
     Private ReadOnly evolved As New CheckBox With {.Text = "Evolved", .AutoSize = True, .Dock = DockStyle.Top}
     Private ReadOnly variantValue As New CheckBox With {.Text = "Use villain variant", .AutoSize = True, .Dock = DockStyle.Top}
@@ -43,7 +43,7 @@ Public Class frmTrapModifier
         Dim page As New SkyLayoutPanel With {.Dock = DockStyle.Top, .AutoSize = True, .ColumnCount = 1, .RowCount = 4,
             .Padding = New Padding(16), .BackColor = Color.Transparent}
         page.RowStyles.Add(New RowStyle(SizeType.Absolute, 90))
-        page.RowStyles.Add(New RowStyle(SizeType.Absolute, 82))
+        page.RowStyles.Add(New RowStyle(SizeType.Absolute, SimpleUi.NavigationRowHeight))
         page.RowStyles.Add(New RowStyle(SizeType.Absolute, 570))
         page.RowStyles.Add(New RowStyle(SizeType.AutoSize))
         Dim title As Label = SimpleUi.Caption("Trap Villain Workshop")

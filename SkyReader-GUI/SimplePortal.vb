@@ -203,6 +203,11 @@ Friend NotInheritable Class SimplePortal
         Return Await WriteVerifiedAsync(original, updated, session.WriteBlocks(updated), token)
     End Function
 
+    Friend Shared Async Function SaveTrophyAsync(original As Byte(), updated As Byte(), token As CancellationToken) As Task(Of Byte())
+        Dim session As New TrophySession(original)
+        Return Await WriteVerifiedAsync(original, updated, session.WriteBlocks(updated), token)
+    End Function
+
     'All writers use this transport: same snapshot, identity before every block,
     'acknowledged writes, per-block verification and a final complete readback.
     'The caller owns the figure-specific validation, write surface and commit order.

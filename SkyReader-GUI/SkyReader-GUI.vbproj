@@ -131,6 +131,11 @@
     <Compile Include="SkySounds.vb" />
     <Compile Include="TrapCatalog.vb" />
     <Compile Include="TrapSession.vb" />
+    <Compile Include="TrophyCatalog.vb" />
+    <Compile Include="TrophySession.vb" />
+    <Compile Include="frmTrophyModifier.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>

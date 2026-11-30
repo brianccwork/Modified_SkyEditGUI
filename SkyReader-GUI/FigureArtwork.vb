@@ -232,7 +232,8 @@ Friend NotInheritable Class FigureArtwork
             Case "Giants" : folder = "SG"
             Case "Swap Force" : folder = "SSF"
             Case "Trap Team", "Traps" : folder = "STT"
-            Case "SuperChargers", "Vehicles", "Vehicle" : folder = "SSC"
+            Case "Trophy Villains" : folder = "SSC_Trophies"
+            Case "SuperChargers", "Vehicles", "Vehicle", "Trophies" : folder = "SSC"
             Case "Imaginators", "Imaginators Crystals" : folder = "SI"
         End Select
         Dim matches As List(Of String) = Nothing
