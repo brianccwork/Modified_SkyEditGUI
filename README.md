@@ -60,6 +60,10 @@ For their research, teaching, and documentation regarding Skylanders and communi
 
 For their assets used in creating a visually appealing UI for the application and documentation.
 
+## Update 11/30/2026
+- SSC Trophy Modification
+- Handles Playable Villian Unlocks for Land, Sea, and Sky Trophies
+
 ## Update 11/5/2026
 - Images for Chases in both SSA and SG
 - Images for Creation Crystals
